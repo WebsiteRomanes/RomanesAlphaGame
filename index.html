@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Spiel Prototype</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  #gameArea {
+    width: 500px;
+    height: 300px;
+    border: 2px solid black;
+    position: relative;
+    overflow: hidden;
+    background-color: #eef;
+  }
+
+  #player {
+    width: 50px;
+    height: 50px;
+    background-color: red;
+    position: absolute;
+    top: 125px;
+    left: 0;
+  }
+
+  #credits {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 200px;
+    padding: 10px;
+    background-color: yellow;
+    border: 2px solid black;
+    display: none;
+  }
+
+  button {
+    margin: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hallo!</h1>
+<button onclick="toggleCredits()">Credits anzeigen</button>
+
+<div id="gameArea">
+  <div id="player"></div>
+  <div id="credits">
+    <p>Credits:</p>
+    <p>Romanes</p>
+    <button onclick="toggleCredits()">Schließen</button>
+  </div>
+</div>
+
+<script>
+  // Spieler-Animation
+  const player = document.getElementById("player");
+  let pos = 0;
+  let direction = 1; // 1 = nach rechts, -1 = nach links
+  const gameWidth = 500 - 50; // Spielbereich minus Spielerbreite
+
+  function animatePlayer() {
+    pos += direction * 2; // Geschwindigkeit
+    if(pos >= gameWidth || pos <= 0) {
+      direction *= -1; // Richtung ändern, wenn Wand erreicht
+    }
+    player.style.left = pos + "px";
+    requestAnimationFrame(animatePlayer);
+  }
+
+  animatePlayer();
+
+  // Credits anzeigen/schließen
+  const credits = document.getElementById("credits");
+  function toggleCredits() {
+    credits.style.display = (credits.style.display === "none") ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>
